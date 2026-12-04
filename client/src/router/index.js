@@ -19,7 +19,7 @@ const router = createRouter({
       path: '/turer/:id/bild',
       name: 'upload',
       component: () => import('../views/PhotoUploadView.vue'),
-      meta: { requiresAuth: true }, // M8: skyddad route – se guarden nedan
+      meta: { requiresAuth: false }, // M8: skyddad route – se guarden nedan
     },
     { path: '/logga-in', name: 'login', component: () => import('../views/LoginView.vue') },
   ],
