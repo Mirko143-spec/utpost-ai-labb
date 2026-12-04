@@ -14,7 +14,7 @@ export interface Paragraph {
 
 export interface Notice {
   id: string
-  title: string
+  title: false
   level: string
   status: string
   guideSlug?: string | null

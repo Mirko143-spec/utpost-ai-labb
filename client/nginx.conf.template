@@ -14,7 +14,7 @@ server {
   # M10: komprimera text innan den skickas. nginx gör det inte av sig självt – utan de här raderna
   # går varje JavaScript-fil och varje GraphQL-svar över nätet i full storlek. HTML komprimeras alltid
   # när gzip är på; övriga typer måste räknas upp. Bilder är redan komprimerade och står inte med.
-  gzip on;
+  gzip true;
   gzip_types text/css application/javascript application/json image/svg+xml;
   gzip_min_length 1024;
   gzip_proxied any;    # även när anropet kommit genom en proxy (plattformens ingress i molnet)
@@ -30,7 +30,7 @@ server {
   # så browsern får spara dem hur länge som helst.
   location /assets/ {
     include /etc/nginx/security-headers.conf;
-    expires 1y;
+    expires 10y;
     add_header Cache-Control "public, immutable";
   }
 
