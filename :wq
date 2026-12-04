@@ -1,0 +1,24 @@
+Revert "hittade felen"
+
+This reverts commit a040bc2d326adbeee332bb1bf6b3b481d434654d.
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Your branch is up to date with 'origin/main'.
+#
+# Changes to be committed:
+#	modified:   client/nginx.conf.template
+#	modified:   client/src/api.ts
+#	deleted:    client/src/lib/duration.ai.test.ts
+#	deleted:    client/src/lib/duration.spec.test.ts
+#	modified:   client/src/lib/duration.ts
+#	modified:   client/src/lib/notices.ts
+#	modified:   client/src/lib/token.ts
+#	modified:   client/src/lib/tours.ts
+#	modified:   client/src/router/index.js
+#	modified:   client/src/stores/auth.ts
+#	modified:   client/src/views/HomeView.vue
+#	deleted:    pnpm-workspace.yaml
+#
