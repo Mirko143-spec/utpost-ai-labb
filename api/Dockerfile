@@ -2,6 +2,10 @@
 # eftersom api/ beror på workspace-paketet shared/ och lockfilen ligger i roten.
 FROM node:22-alpine
 
+# Trivy image: basimagen kan ligga efter Alpines säkerhetsfixar (busybox, openssl …).
+# Uppgradera OS-paketen vid bygget så att fynd som redan har en fix inte följer med.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 # Först bara paketfilerna. Det här lagret ändras sällan, så npm ci cachas mellan byggen
