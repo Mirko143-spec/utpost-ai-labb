@@ -73,7 +73,7 @@ export const resolvers = {
   // kostade 1 + 50 frågor i M4; nu 2. Det var N+1-problemet.
   Tour: {
     startedAt: (tour) => iso(tour.started_at),
-    distanceM: (tour) => tour.distance_m,
+    distanceMeters: (tour) => tour.distance_m,
     user: (tour, args, { loaders }) => loaders.user.load(tour.user_id),
     guide: (tour, args, { loaders }) => (tour.guide_id ? loaders.guide.load(tour.guide_id) : null),
     photos: (tour, args, { loaders }) => loaders.photos.load(tour.id),

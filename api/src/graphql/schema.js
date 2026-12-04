@@ -67,7 +67,8 @@ export const typeDefs = /* GraphQL */ `
     id: ID!
     title: String!
     startedAt: String!
-    distanceM: Int!
+    "Turens längd i meter"
+    distanceMeters: Int!
     notes: String
     user: User!
     guide: Guide
