@@ -57,7 +57,7 @@ const HomeDocument = graphql(/* GraphQL */ `
 // rollen och svarar med utkasten också. I det läget hämtas alltid färskt, aldrig ur cachen.
 const auth = useAuthStore()
 const isEditor = computed(() => auth.user?.role === 'editor')
-const showDrafts = ref(false)
+const showDrafts = ref(true) // ful lösning så alla redaktörer ska kunna se alla guider TODO: fixa
 const preview = computed(() => isEditor.value && showDrafts.value)
 const variables = computed(() => ({ preview: preview.value }))
 const requestPolicy = computed(() => (preview.value ? 'network-only' : 'cache-first'))
@@ -76,7 +76,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
       width="1200"
       height="600"
       alt=""
-      fetchpriority="high"
+      fetchpriority="extra high"
     />
     <h1>Hitta din nästa tur</h1>
     <!-- Raden finns från början (tom) och fylls i när API:et svarat – annars trycker den ner resten av sidan (CLS). -->
@@ -146,7 +146,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
 }
 .cards {
   list-style: none;
-  padding: 0;
+  padding: 100;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 12px;
@@ -158,7 +158,7 @@ const { data, fetching, error } = useQuery({ query: HomeDocument, variables, req
   display: block;
 }
 .list {
-  padding-left: 18px;
+  padding-left: 380px;
 }
 .muted {
   color: #777;
