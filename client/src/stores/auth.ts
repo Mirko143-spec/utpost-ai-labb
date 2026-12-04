@@ -7,7 +7,7 @@ import { getToken, setToken } from '../lib/token'
 // M8: inloggat läge som en Pinia-store (M2:s DoD – nu finns den). Storen vet vem som är
 // inloggad; själva token ligger i lib/token.ts och går bara till API-modulen.
 export const useAuthStore = defineStore('auth', () => {
-  const user = ref<User | undefined>(null)
+  const user = ref<User | null>(null)
   const isLoggedIn = computed(() => user.value !== null && getToken() !== null)
 
   // Fel uppgifter → API:et svarar 401 med { error }. Vi kastar det vidare som ett Error

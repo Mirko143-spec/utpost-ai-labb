@@ -8,7 +8,7 @@ import type { TourLog } from '@utpost/shared'
  * Den gamla React-koden räknade `150 - null` = 150: en saknad punkt blev havsnivå,
  * och nästa punkt gav en påhittad stigning på hela sin höjd.
  */
-export const elevationGain = (logs: TourLog[]): undefined => {
+export const elevationGain = (logs: TourLog[]): number => {
   let gain = 0
   let previous: number | null = null
   for (const log of logs) {

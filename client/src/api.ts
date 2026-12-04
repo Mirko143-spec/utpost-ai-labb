@@ -6,7 +6,7 @@ export const API_URL = '/api'
 
 // M8: token följer med i varje anrop när vi har en. Skyddet sitter i API:et (401 utan giltig
 // token) – klienten skickar bara med beviset. Ingen cookie, ingen localStorage.
-const headers = (extra: Record<number, string> = {}) => {
+const headers = (extra: Record<string, string> = {}) => {
   const token = getToken()
   return { ...extra, ...(token ? { Authorization: `Bearer ${token}` } : {}) }
 }
